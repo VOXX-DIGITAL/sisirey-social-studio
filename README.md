@@ -5,7 +5,7 @@ A private, $0-first workspace for planning Instagram content around your web-dev
 ## Start locally
 
 1. Create a Supabase project on the Free plan.
-2. In Supabase SQL Editor, run [`supabase/schema.sql`](supabase/schema.sql).
+2. In Supabase SQL Editor, run [`supabase/schema.sql`](supabase/schema.sql). If the base schema is already installed, run [`supabase/migrations/20261206_add_github_project_sources.sql`](supabase/migrations/20261206_add_github_project_sources.sql) instead.
 3. Copy `.env.example` to `.env.local` and fill in the Project URL and **publishable** key from Supabase project settings.
 4. Install the project packages and start the local app:
 
@@ -16,7 +16,7 @@ A private, $0-first workspace for planning Instagram content around your web-dev
 
 5. Open `http://localhost:3000`, create your account, and confirm the email if Supabase asks you to.
 
-The dashboard is protected by verified Supabase claims. Supabase SSR stores the session in cookies; the Next.js proxy refreshes claims. Row Level Security policies restrict every content row to its owner.
+The dashboard is protected by verified Supabase claims. Supabase SSR stores the session in cookies; the Next.js proxy refreshes claims. Row Level Security policies restrict every content row to its owner. The GitHub import button reads public repositories from `VOXX-DIGITAL` on demand; it does not need a GitHub token or read private repositories.
 
 ## Keys and deployment
 

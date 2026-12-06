@@ -26,6 +26,11 @@ create table if not exists public.projects (
   website_url text,
   summary text,
   client_name text,
+  source_url text,
+  primary_language text,
+  stars_count integer not null default 0 check (stars_count >= 0),
+  repo_topics text[] not null default '{}',
+  last_pushed_at timestamptz,
   cover_asset_id uuid,
   status text not null default 'draft' check (status in ('draft', 'active', 'archived')),
   created_at timestamptz not null default now(),
@@ -108,6 +113,7 @@ create table if not exists public.post_analytics (
 );
 
 create index if not exists projects_user_updated_idx on public.projects(user_id, updated_at desc);
+create unique index if not exists projects_user_source_url_idx on public.projects(user_id, source_url);
 create index if not exists posts_user_created_idx on public.content_posts(user_id, created_at desc);
 create index if not exists queue_user_schedule_idx on public.content_queue(user_id, scheduled_for);
 create index if not exists analytics_user_captured_idx on public.post_analytics(user_id, captured_at desc);
