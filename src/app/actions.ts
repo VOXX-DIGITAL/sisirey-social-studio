@@ -66,6 +66,57 @@ type GitHubRepository = {
   archived: boolean;
 };
 
+const VOXX_DIGITAL_PORTFOLIO = [
+  {
+    name: "VOXX SMART ENGINE",
+    website: "https://voxx.in",
+    host: "voxx.in",
+    aliases: ["voxx-smm", "voxx-smart-engine", "voxx-site"],
+    summary: "Modular platform architecture.",
+  },
+  {
+    name: "VOXX KEY",
+    website: "https://voxxadminconsole.netlify.app",
+    host: "voxxadminconsole.netlify.app",
+    aliases: ["license-engine-backend-nodejs", "voxx-key"],
+    summary: "Software licensing and device authorization.",
+  },
+  {
+    name: "SISIREY.VOX",
+    website: "https://portfoliovox.vercel.app",
+    host: "portfoliovox.vercel.app",
+    aliases: ["voxx-ai-3d-portfolio", "sisirey-vox"],
+    summary: "Developer portfolio with VOX NEXUS AI.",
+  },
+  {
+    name: "LOVORA MEOW",
+    website: "https://lovorameowbysisirey.vercel.app",
+    host: "lovorameowbysisirey.vercel.app",
+    aliases: ["lovora-meow"],
+    summary: "Interactive digital experiences.",
+  },
+  {
+    name: "RATAN CHINESE",
+    website: "https://ratanchinese.vercel.app",
+    host: "ratanchinese.vercel.app",
+    aliases: ["restaurant-website", "ratan-chinese"],
+    summary: "Digital menu and customer requests.",
+  },
+];
+
+function normalizedRepositoryName(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function homepageHost(homepage: string | null) {
+  if (!homepage) return "";
+  try {
+    return new URL(homepage.startsWith("http") ? homepage : `https://${homepage}`).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
 export async function importGitHubProjects(_state: AuthState, _formData: FormData): Promise<AuthState> {
   const supabase = await createClient();
   const { data: authData, error: authError } = await supabase.auth.getClaims();
@@ -87,23 +138,36 @@ export async function importGitHubProjects(_state: AuthState, _formData: FormDat
     return { error: "Couldn’t reach GitHub right now. Check your connection and try again." };
   }
 
-  const projects = repositories
-    .filter((repo) => !repo.fork && !repo.archived)
-    .map((repo) => ({
+  const publicRepositories = repositories.filter((repo) => !repo.fork && !repo.archived);
+  const missingProjects: string[] = [];
+  const projects = VOXX_DIGITAL_PORTFOLIO.flatMap((portfolioProject) => {
+    const repo = publicRepositories.find((candidate) =>
+      homepageHost(candidate.homepage) === portfolioProject.host ||
+      portfolioProject.aliases.includes(normalizedRepositoryName(candidate.name)),
+    );
+    if (!repo) {
+      missingProjects.push(portfolioProject.name);
+      return [];
+    }
+    return [{
       user_id: userId,
-      name: repo.name,
-      summary: repo.description,
-      website_url: repo.homepage || null,
+      name: portfolioProject.name,
+      summary: portfolioProject.summary,
+      website_url: portfolioProject.website,
       source_url: repo.html_url,
       primary_language: repo.language,
       stars_count: repo.stargazers_count,
       repo_topics: repo.topics ?? [],
       last_pushed_at: repo.pushed_at,
+      is_portfolio_work: true,
       status: "active" as const,
       updated_at: new Date().toISOString(),
-    }));
+    }];
+  });
 
-  if (projects.length === 0) return { message: "No public, non-fork projects were found on VOXX-DIGITAL." };
+  if (missingProjects.length > 0) {
+    return { error: `GitHub could not match these README projects to source repositories: ${missingProjects.join(", ")}.` };
+  }
 
   const { error } = await supabase
     .from("projects")
@@ -117,5 +181,5 @@ export async function importGitHubProjects(_state: AuthState, _formData: FormDat
   }
 
   revalidatePath("/");
-  return { message: `Imported ${projects.length} public projects from VOXX-DIGITAL. You can edit or archive them later.` };
+  return { message: `Synced ${projects.length} completed portfolio projects from the VOXX DIGITAL README.` };
 }

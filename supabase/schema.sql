@@ -31,6 +31,7 @@ create table if not exists public.projects (
   stars_count integer not null default 0 check (stars_count >= 0),
   repo_topics text[] not null default '{}',
   last_pushed_at timestamptz,
+  is_portfolio_work boolean not null default false,
   cover_asset_id uuid,
   status text not null default 'draft' check (status in ('draft', 'active', 'archived')),
   created_at timestamptz not null default now(),

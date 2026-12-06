@@ -62,7 +62,7 @@ export default function Dashboard({ email, projects }: { email: string; projects
           <div className="welcome-row"><div><div className="eyebrow">SUNDAY, DECEMBER 6, 2026 <span className="welcome-spark">✳</span></div><h1>Your work,<br className="mobile-break" /> out in the world.</h1><p>Build a steady rhythm for sharing the websites you create.</p></div><a className="new-post-button" href="#portfolio"><Plus size={17} /> Your projects</a></div>
 
           <div className="stats-grid">
-            <article className="stat-card stat-highlight"><div className="stat-label">PROJECTS FROM GITHUB <FolderKanban size={16} /></div><div className="stat-number">{projectCount}</div><div className="stat-note"><span className="stat-spark">✳</span> Public projects in your studio</div><div className="stat-stroke" /></article>
+            <article className="stat-card stat-highlight"><div className="stat-label">VOXX DIGITAL PORTFOLIO <FolderKanban size={16} /></div><div className="stat-number">{projectCount}</div><div className="stat-note"><span className="stat-spark">✳</span> Completed customer-facing work</div><div className="stat-stroke" /></article>
             <article className="stat-card"><div className="stat-label">READY TO SHARE <MessageCircle size={16} /></div><div className="stat-number">00</div><div className="stat-note">Posts in your content library</div></article>
             <article className="stat-card"><div className="stat-label">ON THE CALENDAR <CalendarDays size={16} /></div><div className="stat-number">00</div><div className="stat-note">Nothing scheduled just yet</div></article>
             <article className="stat-card"><div className="stat-label">NEXT PUBLISH <Clock3 size={16} /></div><div className="next-none">Your next post<br />starts here.</div><div className="stat-note">Make a little room to share</div></article>
@@ -70,7 +70,7 @@ export default function Dashboard({ email, projects }: { email: string; projects
 
           <div className="lower-grid">
             <section className="panel-card projects-panel" id="portfolio">
-              <div className="panel-head"><div><div className="eyebrow">YOUR PORTFOLIO</div><h2>Projects in the spotlight</h2></div><GitHubProjectImporter /></div>
+              <div className="panel-head"><div><div className="eyebrow">VOXX DIGITAL · COMPLETED WORK</div><h2>Work shown to customers</h2></div><GitHubProjectImporter /></div>
               {projects.length > 0 ? (
                 <div className="project-list">
                   {projects.map((project) => (
@@ -82,7 +82,7 @@ export default function Dashboard({ email, projects }: { email: string; projects
                   ))}
                 </div>
               ) : (
-                <div className="empty-projects"><div className="empty-art"><span className="art-sun" /><span className="art-horizon" /><span className="art-window"><span /><span /><span /></span><span className="art-plant">✳</span></div><div className="empty-copy"><span className="empty-index">01 / YOUR FIRST PROJECT</span><h3>A good project<br />has a story.</h3><p>Import your public GitHub projects. You can pick the ones to feature in posts later.</p><a className="text-link" href="#first-steps">See how it works <ArrowRight size={16} /></a></div></div>
+                <div className="empty-projects"><div className="empty-art"><span className="art-sun" /><span className="art-horizon" /><span className="art-window"><span /><span /><span /></span><span className="art-plant">✳</span></div><div className="empty-copy"><span className="empty-index">VOXX DIGITAL / PORTFOLIO</span><h3>Five projects.<br />Real work.</h3><p>Sync the completed work shown in the VOXX DIGITAL README portfolio.</p><a className="text-link" href="#first-steps">See how it works <ArrowRight size={16} /></a></div></div>
               )}
             </section>
 

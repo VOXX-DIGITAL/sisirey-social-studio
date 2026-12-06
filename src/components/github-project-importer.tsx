@@ -14,10 +14,10 @@ export default function GitHubProjectImporter() {
       <form action={action}>
         <button className="import-button" type="submit" disabled={pending}>
           {pending ? <LoaderCircle size={15} className="spin" /> : <ArrowDownToLine size={15} />}
-          {pending ? "Loading public projects…" : "Import from GitHub"}
+          {pending ? "Syncing portfolio work…" : "Sync README portfolio"}
         </button>
       </form>
-      <span className="import-note">VOXX-DIGITAL · public projects only</span>
+      <span className="import-note">VOXX DIGITAL · completed work</span>
       {state.error && <p className="import-feedback error" role="alert">{state.error}</p>}
       {state.message && <p className="import-feedback success" role="status">{state.message}</p>}
     </div>

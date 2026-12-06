@@ -12,6 +12,7 @@ export default async function Home() {
   const { data: projects } = await supabase
     .from("projects")
     .select("id, name, summary, website_url, source_url, primary_language, stars_count, repo_topics")
+    .eq("is_portfolio_work", true)
     .order("updated_at", { ascending: false });
 
   return <Dashboard email={String(data.claims.email ?? "")} projects={projects ?? []} />;
